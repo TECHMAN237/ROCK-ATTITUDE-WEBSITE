@@ -150,16 +150,24 @@ test.describe("Interactions", () => {
     await page.waitForTimeout(3100); // l'anti-robot écarte les envois en moins de 3 s
     await page.getByRole("button", { name: "Envoyer ma demande" }).click();
 
-    // Sans RESEND_API_KEY, l'API répond honnêtement « non configuré » et propose WhatsApp.
-    const form = page.locator("main");
-    const alert = form.getByRole("alert").filter({ hasText: "WhatsApp" });
-    const success = form.getByRole("status").filter({ hasText: "Merci" });
-    await expect(alert.or(success)).toBeVisible();
-    if (await alert.isVisible()) {
-      const href = await alert.getByRole("link", { name: /WhatsApp/ }).getAttribute("href");
-      expect(href).toContain("wa.me/237658201367?text=");
-      expect(decodeURIComponent(href!)).toContain("Test Automatisé");
-    }
+    // Avec Resend : « Merci ». Sans : étape finale WhatsApp, message déjà rédigé. Jamais de mention « non activé ».
+    const panel = page
+      .locator("main")
+      .locator("[role=status], [role=alert]")
+      .filter({ hasText: /Plus qu'une étape|Merci/ })
+      .first();
+    await expect(panel).toBeVisible();
+    await expect(page.locator("main")).not.toContainText(/pas encore activé|non configuré/i);
+    const href = await panel.getByRole("link", { name: /WhatsApp/ }).getAttribute("href");
+    expect(href).toContain("wa.me/237658201367?text=");
+    expect(decodeURIComponent(href!)).toContain("Test Automatisé");
+  });
+
+  test("contact : plans d'accès intégrés, sans étape à déclencher", async ({ page }) => {
+    await page.goto("/contact");
+    const maps = page.locator('iframe[src^="https://www.google.com/maps"]');
+    await expect(maps).toHaveCount(2);
+    await expect(page.getByText("Afficher la carte")).toHaveCount(0);
   });
 
   test("API contact : rejet des données invalides, robots ignorés", async ({ request }) => {

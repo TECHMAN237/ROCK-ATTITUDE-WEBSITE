@@ -73,7 +73,7 @@ export default function LegalPage() {
             <div>
               <h2>Cookies et services tiers</h2>
               <p>
-                Ce site ne dépose aucun cookie publicitaire ni de mesure d'audience. Les cartes Google Maps de la page Contact ne se chargent que si vous cliquez pour les afficher. Les liens WhatsApp et Facebook ouvrent ces services, soumis à leurs propres politiques de confidentialité.
+                Ce site ne dépose aucun cookie publicitaire ni de mesure d'audience. Les plans d'accès de la page Contact sont fournis par Google Maps. Les liens WhatsApp et Facebook ouvrent ces services, soumis à leurs propres politiques de confidentialité.
               </p>
             </div>
           </div>

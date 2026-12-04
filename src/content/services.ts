@@ -154,7 +154,7 @@ export const steps = [
   },
 ] as const;
 
-/** Quiz « Vrai ou faux ? » : décors présentés par l'entreprise comme reproductions artificielles (à confirmer par le client). */
+/** Quiz « Vrai ou faux ? » : décors présentés par l'entreprise comme reproductions artificielles dans ses vidéos. */
 export const quiz = [
   {
     id: "rocher",

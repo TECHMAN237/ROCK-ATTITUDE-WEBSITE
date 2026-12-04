@@ -14,7 +14,8 @@ type Status =
   | { kind: "idle" }
   | { kind: "sending" }
   | { kind: "success" }
-  | { kind: "fallback"; reason: "not_configured" | "send_failed" | "network" | "rate_limited" };
+  /** « whatsapp » : l'envoi par e-mail n'est pas en service, la demande part par WhatsApp. */
+  | { kind: "fallback"; reason: "whatsapp" | "send_failed" | "network" | "rate_limited" };
 
 const OTHER = "Autre projet";
 
@@ -75,7 +76,7 @@ export function ContactForm() {
         setStatus({ kind: "idle" });
         return;
       }
-      const reason = data.code === "not_configured" || data.code === "rate_limited" ? data.code : "send_failed";
+      const reason = data.code === "not_configured" ? "whatsapp" : data.code === "rate_limited" ? "rate_limited" : "send_failed";
       setStatus({ kind: "fallback", reason });
     } catch {
       setStatus({ kind: "fallback", reason: "network" });
@@ -152,7 +153,6 @@ export function ContactForm() {
                 autoComplete="tel"
                 required
                 maxLength={LIMITS.telephone}
-                placeholder="6XX XX XX XX"
                 className={cn(fieldBase, ring("telephone"))}
                 {...aria("telephone")}
               />
@@ -177,7 +177,7 @@ export function ContactForm() {
               </label>
               <div className="relative">
                 <select id="prestation" name="prestation" defaultValue={preset} className={cn(fieldBase, "appearance-none border-line pr-12")}>
-                  <option value="">Choisir (facultatif)</option>
+                  <option value="">Sélectionnez une prestation</option>
                   {services.map((s) => (
                     <option key={s.slug} value={s.name}>
                       {s.name}
@@ -244,22 +244,33 @@ export function ContactForm() {
             <AnimatePresence>
               {status.kind === "fallback" && (
                 <m.div
-                  role="alert"
-                  className="rounded-lg border border-sand/50 bg-sand-100 p-6 sm:col-span-2"
+                  // Transmission par WhatsApp : étape normale du parcours, ou repli si l'envoi par e-mail échoue.
+                  role={status.reason === "whatsapp" ? "status" : "alert"}
+                  className={cn(
+                    "rounded-lg p-6 sm:col-span-2 sm:p-8",
+                    status.reason === "whatsapp" ? "on-dark bg-forest text-white" : "border border-sand/50 bg-sand-100",
+                  )}
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                 >
-                  <p className="font-semibold text-ink">
-                    {status.reason === "not_configured"
-                      ? "L'envoi par e-mail n'est pas encore activé sur ce site."
+                  <p className={cn("font-display text-xl font-semibold", status.reason !== "whatsapp" && "text-ink")}>
+                    {status.reason === "whatsapp"
+                      ? "Plus qu'une étape."
                       : status.reason === "rate_limited"
-                        ? "Trop de demandes envoyées en peu de temps depuis votre connexion."
-                        : "Votre demande n'a pas pu être envoyée par e-mail."}
+                        ? "Plusieurs demandes ont déjà été envoyées depuis votre connexion."
+                        : "L'envoi n'a pas abouti."}
                   </p>
-                  <p className="mt-2 text-stone">Rien n'est perdu : envoyez exactement la même demande sur WhatsApp, en un clic.</p>
-                  <div className="mt-5">
-                    <Button href={whatsappLink(`Bonjour Rock Atitude,\n\n${summary}`)} external variant="whatsapp" whatsapp>
+                  <p className={cn("mt-2", status.reason === "whatsapp" ? "text-white/85" : "text-stone")}>
+                    Votre demande est déjà rédigée : envoyez-la à notre équipe sur WhatsApp, en un clic.
+                  </p>
+                  <div className="mt-6">
+                    <Button
+                      href={whatsappLink(`Bonjour Rock Atitude,\n\n${summary}`)}
+                      external
+                      variant={status.reason === "whatsapp" ? "light" : "whatsapp"}
+                      whatsapp
+                    >
                       Envoyer sur WhatsApp
                     </Button>
                   </div>

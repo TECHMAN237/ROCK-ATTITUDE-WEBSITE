@@ -10,6 +10,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Pas de fichier AGENTS.md généré par `next dev` dans le dépôt du client.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   images: {
     // AVIF : 20 à 40 % plus léger que WebP (forfaits mobiles), mais coûteux à générer la première fois.
     // Les sources sont statiques : les versions optimisées restent en cache 31 jours.

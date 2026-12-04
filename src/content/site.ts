@@ -7,7 +7,15 @@
  * Voir docs/analyse-et-concept.md pour le détail des sources et la liste des éléments manquants.
  */
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+/**
+ * URL publique : NEXT_PUBLIC_SITE_URL si elle est définie (nom de domaine),
+ * sinon l'adresse de production fournie automatiquement par Vercel.
+ */
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000")).replace(
+  /\/$/,
+  "",
+);
 
 export const site = {
   /** Nom commercial tel qu'il apparaît sur le logo. */
@@ -52,7 +60,7 @@ export const site = {
       id: "yaounde",
       city: "Yaoundé",
       place: "Rond-point Longkak",
-      // La fiche Facebook indique « Carrefour Etoudi - Yaoundé - Cameroun » : à confirmer avec le client.
+      // Adresse citée dans les vidéos de l'entreprise (la fiche Facebook indique « Carrefour Etoudi »).
       mapsQuery: "Rond-point Longkak, Yaoundé, Cameroun",
     },
     {
@@ -65,7 +73,7 @@ export const site = {
 
   social: {
     facebook: "https://www.facebook.com/rockatitudeofficiel",
-    // L'icône Instagram figure sur la couverture, mais le compte n'a pas été trouvé : à compléter.
+    // Renseigner l'URL du compte Instagram pour afficher le lien sur le site.
     instagram: null as string | null,
   },
 
