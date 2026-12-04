@@ -18,7 +18,7 @@ Site vitrine de **Rock atitude SARL** (Yaoundé et Douala, Cameroun) : aménagem
 
 ## Installation et lancement local
 
-Prérequis : Node.js 20.9 ou plus récent.
+Prérequis : Node.js 20.9 ou plus récent (Next.js le vérifie au lancement). Sur Vercel, la version de Node.js est celle des réglages du projet (*Settings → Build and Deployment → Node.js Version*) : `package.json` ne la fixe volontairement pas, pour éviter l'avertissement « Node.js Version Override ».
 
 ```bash
 npm install
