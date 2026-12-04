@@ -85,6 +85,8 @@ Captures d'écran et mesure de performance : `CAPTURES=1 npx playwright test --g
 
 En ligne de commande : `npx vercel` puis `npx vercel --prod`.
 
+Le fichier `vercel.json` impose le préréglage Next.js. Sans lui, un projet Vercel créé quand le dépôt contenait l'ancien site statique garderait le préréglage « Other » : Vercel servirait alors le dossier `public/` sans exécuter Next.js, et toutes les pages répondraient 404.
+
 ## Modifier le contenu
 
 | Contenu | Fichier |
