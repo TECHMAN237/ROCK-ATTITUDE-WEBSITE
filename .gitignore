@@ -1,0 +1,25 @@
+# dépendances
+/node_modules
+
+# build Next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# tests
+/playwright-report/
+/test-results/
+/blob-report/
+
+# environnement
+.env
+.env*.local
+!.env.example
+
+# divers
+.DS_Store
+*.pem
+npm-debug.log*
+.vercel

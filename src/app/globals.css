@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/*
+ * Système de design Rock Atitude — « Le chemin de pierres »
+ * Couleurs mesurées sur le logo officiel : vert #00804F, sable #AA8962, gris #808080.
+ * Vert feuille #1B9143 et vert forêt relevés sur les visuels promotionnels.
+ */
+@theme {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-dm-sans), ui-sans-serif, sans-serif;
+
+  --color-rock: #00804f;
+  --color-rock-700: #006a41;
+  --color-forest: #0b4a33;
+  --color-forest-900: #083826;
+  --color-forest-950: #052419;
+  --color-leaf: #1b9143;
+  --color-sand: #aa8962;
+  --color-sand-700: #84663f;
+  --color-sand-100: #f4eee5;
+  --color-ink: #13201a;
+  --color-stone: #525a56;
+  --color-mist: #f2f6f3;
+  --color-line: #e0e6e2;
+  --color-logo-grey: #808080;
+  --color-whatsapp: #1b9143;
+
+  --ease-stone: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-ripple: ripple 3.2s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+  --animate-scroll-cue: scroll-cue 2.2s var(--ease-stone) infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--marquee-gap, 3rem)));
+    }
+  }
+  @keyframes ripple {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(2.3);
+      opacity: 0;
+    }
+  }
+  @keyframes scroll-cue {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    45% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    55% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-left: max(5vw, 20px, env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, 20px, env(safe-area-inset-right, 0px));
+}
+
+@utility text-balance-safe {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-balance-safe;
+    letter-spacing: -0.025em;
+  }
+  ::selection {
+    background: var(--color-rock);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-rock);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-sand);
+  }
+  img,
+  video {
+    max-width: 100%;
+  }
+}
+
+/* Grain minéral très léger sur tout le site (inspiré du composant Noise de React Bits, version statique). */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/*
+ * Éléments du hero animés à l'entrée : masqués par CSS avant hydratation (pas de flash),
+ * puis révélés par GSAP. Repli CSS au bout de 2,5 s si le JavaScript ne s'exécute pas.
+ */
+html.js-motion [data-hero] {
+  opacity: 0;
+}
+html.js-motion:not(.hydrated) [data-hero] {
+  animation: hero-fallback 0.6s ease 2.5s forwards;
+}
+@keyframes hero-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Écran de chargement : masqué d'emblée si déjà vu dans la session ; repli CSS si le JavaScript échoue. */
+html.intro-seen .intro-loader {
+  display: none;
+}
+html:not(.hydrated) .intro-loader {
+  animation: loader-fallback 0.5s ease 3.2s forwards;
+}
+@keyframes loader-fallback {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Cartes « focus » (inspiré d'Aceternity Focus Cards) : les voisines s'estompent au survol. */
+@media (hover: hover) {
+  .focus-group:has(.focus-card:hover) .focus-card:not(:hover) {
+    opacity: 0.55;
+    filter: saturate(0.6);
+  }
+}
+.focus-card {
+  transition:
+    opacity 0.45s var(--ease-stone),
+    filter 0.45s var(--ease-stone);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.js-motion [data-hero] {
+    opacity: 1;
+  }
+}

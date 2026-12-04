@@ -1,0 +1,39 @@
+{
+  "name": "rock-atitude-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site vitrine de Rock atitude SARL : aménagements paysagers, aquatiques et reproduction artificielle de la nature au Cameroun.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "gsap": "3.15.1",
+    "lenis": "1.3.30",
+    "lucide-react": "1.87.0",
+    "motion": "14.14.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
