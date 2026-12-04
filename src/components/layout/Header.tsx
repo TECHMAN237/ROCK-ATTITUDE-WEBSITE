@@ -62,8 +62,9 @@ export function Header() {
         transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
       >
         <div className="container-x flex h-[76px] items-center justify-between gap-6 lg:h-[84px]">
-          <SmartLink href="/" aria-label="Rock Atitude, retour à l'accueil" className="shrink-0">
+          <SmartLink href="/" className="shrink-0">
             <Logo />
+            <span className="sr-only">, accueil</span>
           </SmartLink>
 
           <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">

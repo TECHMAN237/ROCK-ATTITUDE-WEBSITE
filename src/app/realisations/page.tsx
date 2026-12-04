@@ -47,7 +47,7 @@ export default function RealisationsPage() {
                 href={site.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 -skew-x-[8deg] items-center rounded-[5px] bg-[#1877f2] px-6 font-display text-[0.95rem] font-semibold text-white transition-colors hover:bg-forest"
+                className="inline-flex min-h-12 -skew-x-[8deg] items-center rounded-[5px] bg-[#166fe5] px-6 font-display text-[0.95rem] font-semibold text-white transition-colors hover:bg-forest"
               >
                 <span className="inline-flex skew-x-[8deg] items-center gap-2.5">
                   <FacebookIcon className="size-4" /> Suivre la page

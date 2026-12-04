@@ -17,7 +17,7 @@ export function Footer() {
       <div className="container-x relative pt-24 pb-16 lg:pt-32">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="mb-5 font-display text-sm text-sand">{site.tagline}</p>
+            <p className="mb-5 font-display text-sm text-sand-300">{site.tagline}</p>
             <RevealText
               as="p"
               text="Ensemble, donnons vie à vos projets."
@@ -50,7 +50,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Savoir-faire" className="lg:col-span-3">
-            <h2 className="font-display text-sm font-medium text-sand">Savoir-faire</h2>
+            <h2 className="font-display text-sm font-medium text-sand-300">Savoir-faire</h2>
             <ul className="mt-5 space-y-3 text-[0.97rem]">
               {services.map((s) => (
                 <li key={s.slug}>
@@ -68,7 +68,7 @@ export function Footer() {
           </nav>
 
           <div className="lg:col-span-2">
-            <h2 className="font-display text-sm font-medium text-sand">Contact</h2>
+            <h2 className="font-display text-sm font-medium text-sand-300">Contact</h2>
             <ul className="mt-5 space-y-3 text-[0.97rem]">
               <li>
                 <a href={site.phone.href} className="inline-flex items-center gap-2 text-white/80 hover:text-white">
@@ -94,7 +94,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="font-display text-sm font-medium text-sand">Nos bureaux</h2>
+            <h2 className="font-display text-sm font-medium text-sand-300">Nos bureaux</h2>
             <ul className="mt-5 space-y-4 text-[0.97rem]">
               {site.offices.map((o) => (
                 <li key={o.id}>

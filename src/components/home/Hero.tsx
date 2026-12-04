@@ -25,7 +25,8 @@ export function Hero() {
       const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
       tl.set("[data-hero]", { opacity: 1 })
         .to(split.lines, { yPercent: 0, duration: 1.2, stagger: 0.09 }, 0)
-        .from("[data-hero-fade]", { opacity: 0, y: 22, duration: 1, stagger: 0.08 }, 0.35)
+        // fromTo et non from : le CSS anti-flash a déjà mis l'opacité à 0, un from() animerait de 0 vers 0.
+        .fromTo("[data-hero-fade]", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 1, stagger: 0.08 }, 0.35)
         .to("[data-hero-tile]", { opacity: 1, y: 0, rotate: 0, duration: 1.3, stagger: 0.11, ease: "power4.out" }, 0.1)
         .to("[data-hero-tile-inner]", { scale: 1.08, duration: 1.8, stagger: 0.11, ease: "power3.out" }, 0.1);
 

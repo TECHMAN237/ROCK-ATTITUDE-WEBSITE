@@ -58,7 +58,7 @@ export default function ContactPage() {
               </span>
               <span className="mt-6 block font-display text-2xl font-semibold">Le plus rapide : WhatsApp</span>
               <span className="mt-2 block text-white/75">{site.whatsapp.display}</span>
-              <span className="mt-6 inline-flex items-center gap-2 font-display font-semibold text-sand group-hover:underline">
+              <span className="mt-6 inline-flex items-center gap-2 font-display font-semibold text-sand-300 group-hover:underline">
                 Ouvrir la conversation
               </span>
               <span className="sr-only"> (nouvel onglet)</span>

@@ -39,7 +39,7 @@ export function ReelsGallery() {
                 )}
                 {!on && <span aria-hidden className="absolute inset-0 rounded-full border border-line" />}
                 <span className="relative">
-                  {c.label} <span className={cn("tabular-nums", on ? "text-white/75" : "text-stone")}>({count})</span>
+                  {c.label} <span className={cn("tabular-nums", on ? "text-white" : "text-stone")}>({count})</span>
                 </span>
               </button>
             );

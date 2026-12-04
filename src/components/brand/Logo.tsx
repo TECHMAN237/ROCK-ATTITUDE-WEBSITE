@@ -37,11 +37,11 @@ export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; cl
     <span className={cn("inline-flex items-center gap-3", className)}>
       <LogoMark className={cn("w-11 sm:w-12", tone === "light" ? "text-white" : "text-rock")} />
       <span aria-hidden className={cn("h-9 w-px", tone === "light" ? "bg-white/30" : "bg-ink/15")} />
-      <span aria-hidden className="font-display leading-[0.95]">
-        <span className="block text-[1.18rem] font-bold tracking-[0.015em] text-sand">ROCK</span>
+      {/* Logotype : couleurs de marque conservées (exemption WCAG 1.4.3 « logotypes »). */}
+      <span data-logotype className="font-display leading-[0.95]">
+        <span className="block text-[1.18rem] font-bold tracking-[0.015em] text-sand">ROCK</span>{" "}
         <span className={cn("block text-[1.02rem]", tone === "light" ? "text-white/80" : "text-logo-grey")}>Atitude</span>
       </span>
-      <span className="sr-only">Rock Atitude</span>
     </span>
   );
 }

@@ -113,7 +113,7 @@ export default async function ServicePage({ params }: Props) {
                 />
               </div>
               <div className="lg:col-span-4 lg:text-right">
-                <SmartLink href="/realisations" className="group inline-flex items-center gap-2 font-display font-semibold text-sand">
+                <SmartLink href="/realisations" className="group inline-flex items-center gap-2 font-display font-semibold text-sand-300">
                   Toutes les réalisations
                   <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </SmartLink>

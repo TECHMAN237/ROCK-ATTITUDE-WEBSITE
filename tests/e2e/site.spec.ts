@@ -106,7 +106,7 @@ test.describe("Interactions", () => {
     await page.getByRole("button", { name: /^Tout voir/ }).click();
     await expect(cards).toHaveCount(6);
 
-    await page.getByRole("button", { name: /Lire la vidéo « Piscine privée à Odza »/ }).click();
+    await page.getByRole("button", { name: /Lire la vidéo : Piscine privée à Odza/ }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await expect(dialog.locator("video")).toHaveAttribute("src", "/media/videos/piscine-privee-odza.mp4");
@@ -208,6 +208,13 @@ test.describe("Mouvement complet", () => {
     await expect(page.locator(".intro-loader")).toBeHidden({ timeout: 6000 });
     await expect(page.locator("h1")).toBeVisible();
     await expect(page.locator("h1")).toHaveCSS("opacity", "1");
+    // Tous les éléments du hero (accroche, boutons, lien) doivent être réellement visibles après l'entrée.
+    await expect
+      .poll(() => page.locator("[data-hero]").evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity)), { timeout: 8000 })
+      .toEqual(expect.arrayContaining(["1"]));
+    await expect
+      .poll(() => page.locator("[data-hero]").evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === "1")), { timeout: 8000 })
+      .toBe(true);
 
     // Navigation côté client (transition en dalles) depuis le bouton du hero.
     await page.locator("main").getByRole("link", { name: "Demander un devis", exact: true }).first().click();

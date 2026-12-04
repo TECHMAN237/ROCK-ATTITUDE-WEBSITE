@@ -125,7 +125,7 @@ export function ReelsProvider({ reels, scope, children }: { reels: Reel[]; scope
                   exit={{ opacity: 0 }}
                   transition={{ delay: 0.15, duration: 0.5 }}
                 >
-                  <p className="font-display text-sm text-sand">{category}</p>
+                  <p className="font-display text-sm text-sand-300">{category}</p>
                   <h2 id="reel-dialog-title" className="mt-3 text-[clamp(1.8rem,3.4vw,2.8rem)] leading-[1.05] font-semibold">
                     {active.title}
                   </h2>

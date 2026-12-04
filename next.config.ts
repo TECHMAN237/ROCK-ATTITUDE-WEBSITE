@@ -11,7 +11,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
+    // AVIF : 20 à 40 % plus léger que WebP (forfaits mobiles), mais coûteux à générer la première fois.
+    // Les sources sont statiques : les versions optimisées restent en cache 31 jours.
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2_678_400,
     deviceSizes: [360, 480, 640, 828, 1080, 1280, 1600, 1920],
   },
   async headers() {

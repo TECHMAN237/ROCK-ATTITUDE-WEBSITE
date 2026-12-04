@@ -35,7 +35,6 @@ export function ReelCard({ reel, className, sizes = "(min-width: 1024px) 24vw, (
           setPreview(false);
         }}
         className="block w-full text-left"
-        aria-label={`Lire la vidéo « ${reel.title} » (${formatDuration(reel.duration)})`}
       >
         <m.div
           layoutId={`${scope}-${reel.id}`}
@@ -81,9 +80,6 @@ export function ReelCard({ reel, className, sizes = "(min-width: 1024px) 24vw, (
             )}
           </AnimatePresence>
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/10 to-transparent" />
-          <span className="absolute top-4 left-5 rounded-full bg-white/90 px-2.5 py-1 font-display text-xs font-semibold text-forest tabular-nums">
-            {formatDuration(reel.duration)}
-          </span>
           <span
             aria-hidden
             className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center text-white transition-transform duration-500 ease-[var(--ease-stone)] group-hover:scale-110"
@@ -91,9 +87,18 @@ export function ReelCard({ reel, className, sizes = "(min-width: 1024px) 24vw, (
             <span className="absolute inset-0 bg-rock/90" style={{ clipPath: TILES[2].clip }} />
             <Play className="relative ml-1 size-6 fill-current" />
           </span>
-          <span className="absolute inset-x-5 bottom-5 text-white">
-            <span className="block font-display text-xs text-sand">{category}</span>
+          {/* Ordre du DOM = nom accessible (« Lire la vidéo : titre, catégorie, durée ») ; l'affichage est réordonné en CSS. */}
+          <span className="absolute inset-x-5 bottom-5 flex flex-col-reverse text-white">
+            <span className="sr-only">Lire la vidéo : </span>
             <span className="mt-1.5 block font-display text-lg leading-tight font-semibold">{reel.title}</span>
+            <span className="block font-display text-xs text-sand-300">
+              <span className="sr-only">, catégorie </span>
+              {category}
+            </span>
+          </span>
+          <span className="absolute top-4 left-5 rounded-full bg-white/90 px-2.5 py-1 font-display text-xs font-semibold text-forest tabular-nums">
+            <span className="sr-only">, durée </span>
+            {formatDuration(reel.duration)}
           </span>
         </m.div>
       </button>

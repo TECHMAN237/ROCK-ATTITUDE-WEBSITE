@@ -16,9 +16,9 @@ import { cn } from "@/lib/utils";
 
 const tones = [
   { card: "bg-white text-ink border border-line", sub: "text-stone", mark: "text-rock", link: "text-rock" },
-  { card: "on-dark bg-forest text-white", sub: "text-white/72", mark: "text-leaf", link: "text-sand" },
-  { card: "bg-sand-100 text-ink", sub: "text-stone", mark: "text-rock", link: "text-rock" },
-  { card: "on-dark bg-rock text-white", sub: "text-white/80", mark: "text-white", link: "text-white" },
+  { card: "on-dark bg-forest text-white", sub: "text-white/72", mark: "text-leaf", link: "text-sand-300" },
+  { card: "bg-sand-100 text-ink", sub: "text-stone", mark: "text-rock", link: "text-rock-700" },
+  { card: "on-dark bg-rock text-white", sub: "text-white", mark: "text-white", link: "text-white" },
 ];
 
 /** Les quatre savoir-faire en cartes empilées : chaque carte recouvre la précédente, qui recule légèrement. */

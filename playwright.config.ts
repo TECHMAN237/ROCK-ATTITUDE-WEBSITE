@@ -21,9 +21,11 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"], channel } },
   ],
   webServer: {
-    command: `npm run start -- -p ${PORT}`,
+    // Lancement direct (sans npm) : Playwright arrête alors le serveur de façon fiable, y compris sous Windows.
+    command: `node node_modules/next/dist/bin/next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
+    // Jamais de réutilisation : un serveur oublié servirait un ancien build.
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });

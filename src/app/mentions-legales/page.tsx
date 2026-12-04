@@ -14,7 +14,8 @@ const crumbs = [
   { name: "Mentions légales", path: "/mentions-legales" },
 ];
 
-const link = "text-rock underline-offset-4 hover:underline";
+// Liens dans le texte : soulignés en permanence (repérables sans la couleur, WCAG 1.4.1).
+const link = "text-rock underline underline-offset-4 hover:decoration-2";
 
 export default function LegalPage() {
   return (

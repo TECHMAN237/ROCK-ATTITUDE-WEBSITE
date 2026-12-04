@@ -23,6 +23,51 @@ const SHOTS: { name: string; path: string; target?: string }[] = [
   { name: "15-page-contact-form", path: "/contact", target: "form" },
 ];
 
+test.describe("@captures en mouvement", () => {
+  const shot = (name: string, project: string) => `test-results/captures/${project}-${name}.png`;
+
+  test("capture animée : hero après l'intro", async ({ page }, info) => {
+    await page.goto("/");
+    await page.locator(".intro-loader").waitFor({ state: "detached", timeout: 8000 });
+    await page.waitForTimeout(2200);
+    await page.screenshot({ path: shot("20-anime-hero", info.project.name) });
+  });
+
+  test("capture animée : piste vidéo épinglée", async ({ page }, info) => {
+    test.skip(info.project.name !== "ordinateur");
+    await page.goto("/");
+    await page.locator(".intro-loader").waitFor({ state: "detached", timeout: 8000 });
+    const top = await page.locator("#realisations").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    await page.evaluate((y) => window.scrollTo(0, y + 700), top);
+    // Laisse le temps à la première génération des images optimisées (cache froid du serveur de test).
+    await page.waitForTimeout(1500);
+    await page.waitForFunction(() => [...document.querySelectorAll("#realisations img")].every((i) => (i as HTMLImageElement).complete), null, { timeout: 30000 });
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: shot("21-anime-piste", info.project.name) });
+  });
+
+  test("capture : menu mobile et visionneuse", async ({ page, isMobile }, info) => {
+    await page.goto("/realisations");
+    await page.locator(".intro-loader").waitFor({ state: "detached", timeout: 8000 });
+    if (isMobile) {
+      await page.getByRole("button", { name: "Ouvrir le menu" }).click();
+      await page.waitForTimeout(1200);
+      await page.screenshot({ path: shot("22-menu-mobile", info.project.name) });
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(800);
+    }
+    await page.getByRole("button", { name: /Lire la vidéo/ }).nth(1).click();
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: shot("23-visionneuse", info.project.name) });
+  });
+
+  test("capture : page 404", async ({ page }, info) => {
+    await page.goto("/page-introuvable");
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: shot("24-404", info.project.name) });
+  });
+});
+
 test.describe("@captures", () => {
   test.use({ reducedMotion: "reduce" });
 

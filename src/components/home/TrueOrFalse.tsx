@@ -122,7 +122,7 @@ export function TrueOrFalse() {
                   exit={{ opacity: 0 }}
                 >
                   <p className="font-display text-[clamp(1.5rem,3vw,2.4rem)] leading-tight font-semibold">
-                    {score} sur {quiz.length}. <span className="text-sand">Tout était reproduit.</span>
+                    {score} sur {quiz.length}. <span className="text-sand-300">Tout était reproduit.</span>
                   </p>
                   <div className="flex flex-wrap items-center gap-3">
                     <Button href="/savoir-faire/reproduction-artificielle-nature" variant="light" arrow>

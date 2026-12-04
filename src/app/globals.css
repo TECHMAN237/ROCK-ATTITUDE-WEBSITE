@@ -17,6 +17,8 @@
   --color-forest-950: #052419;
   --color-leaf: #1b9143;
   --color-sand: #aa8962;
+  /* Sable éclairci pour le texte sur fonds verts sombres (contraste ≥ 4,5:1). */
+  --color-sand-300: #d9bd93;
   --color-sand-700: #84663f;
   --color-sand-100: #f4eee5;
   --color-ink: #13201a;
@@ -24,7 +26,8 @@
   --color-mist: #f2f6f3;
   --color-line: #e0e6e2;
   --color-logo-grey: #808080;
-  --color-whatsapp: #1b9143;
+  /* Vert feuille de la marque, assombri pour porter du texte blanc (5,4:1). */
+  --color-whatsapp: #157a3a;
 
   --ease-stone: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
